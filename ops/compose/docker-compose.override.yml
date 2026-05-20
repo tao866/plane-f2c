@@ -1,0 +1,11 @@
+# Overlay this file on top of the official Plane Community docker-compose.yml.
+# It replaces only the UI images with images built from this fork.
+services:
+  web:
+    image: ghcr.io/${CUSTOM_IMAGE_OWNER:-tao866}/${CUSTOM_IMAGE_PREFIX:-plane-f2c}-frontend:${CUSTOM_RELEASE:?set CUSTOM_RELEASE in plane.env}
+
+  admin:
+    image: ghcr.io/${CUSTOM_IMAGE_OWNER:-tao866}/${CUSTOM_IMAGE_PREFIX:-plane-f2c}-admin:${CUSTOM_RELEASE:?set CUSTOM_RELEASE in plane.env}
+
+  space:
+    image: ghcr.io/${CUSTOM_IMAGE_OWNER:-tao866}/${CUSTOM_IMAGE_PREFIX:-plane-f2c}-space:${CUSTOM_RELEASE:?set CUSTOM_RELEASE in plane.env}

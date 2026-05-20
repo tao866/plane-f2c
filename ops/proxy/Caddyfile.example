@@ -1,0 +1,13 @@
+# Replace plane.example.com with your real domain.
+# Plane listens on localhost:8080 by default in ops/compose/plane.env.example.
+plane.example.com {
+  encode zstd gzip
+  request_body {
+    max_size 10MB
+  }
+  reverse_proxy 127.0.0.1:8080 {
+    header_up X-Forwarded-Proto {scheme}
+    header_up X-Forwarded-Host {host}
+    header_up X-Real-IP {remote_host}
+  }
+}
