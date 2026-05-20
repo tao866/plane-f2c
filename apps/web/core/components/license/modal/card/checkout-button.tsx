@@ -5,12 +5,7 @@
  */
 
 import { observer } from "mobx-react";
-// plane imports
-import { Button } from "@plane/propel/button";
 import type { EProductSubscriptionEnum, IPaymentProduct, TSubscriptionPrice } from "@plane/types";
-import { Loader } from "@plane/ui";
-// local imports
-import { DiscountInfo } from "./discount-info";
 
 export type TCheckoutParams = {
   planVariant: EProductSubscriptionEnum;
@@ -33,74 +28,6 @@ type Props = {
 };
 
 export const PlanCheckoutButton = observer(function PlanCheckoutButton(props: Props) {
-  const {
-    planeName,
-    planVariant,
-    isLoading,
-    product,
-    price,
-    upgradeCTA,
-    upgradeLoaderType,
-    renderTrialButton,
-    handleCheckout,
-    isSelfHosted,
-    isTrialAllowed,
-  } = props;
-
-  return (
-    <>
-      <div className="pb-4 text-center">
-        <div className="h-9 text-20 font-semibold">
-          {isLoading ? (
-            <Loader className="flex flex-col items-center justify-center">
-              <Loader.Item height="36px" width="4rem" />
-            </Loader>
-          ) : (
-            <DiscountInfo
-              currency={price.currency}
-              frequency={price.recurring}
-              price={price.price}
-              subscriptionType={planVariant}
-              className="mr-1.5"
-            />
-          )}
-        </div>
-        <div className="text-caption-md-medium text-tertiary">per user per month</div>
-      </div>
-      {isLoading ? (
-        <Loader className="flex flex-col items-center justify-center">
-          <Loader.Item height="38px" width="14rem" />
-        </Loader>
-      ) : (
-        <div className="flex w-full flex-col items-center justify-center space-y-4">
-          <Button
-            variant="primary"
-            size="lg"
-            className="w-56"
-            onClick={() => {
-              if (product && price.id) {
-                handleCheckout({
-                  planVariant,
-                  productId: product.id,
-                  priceId: price.id,
-                });
-              }
-            }}
-            disabled={!!upgradeLoaderType}
-          >
-            {upgradeLoaderType === planVariant ? "Redirecting to Stripe" : (upgradeCTA ?? `Upgrade to ${planeName}`)}
-          </Button>
-          {isTrialAllowed && !isSelfHosted && (
-            <div className="mt-1 h-3">
-              {renderTrialButton &&
-                renderTrialButton({
-                  productId: product?.id,
-                  priceId: price.id,
-                })}
-            </div>
-          )}
-        </div>
-      )}
-    </>
-  );
+  void props;
+  return null;
 });

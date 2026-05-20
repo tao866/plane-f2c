@@ -5,12 +5,10 @@
  */
 
 import { observer } from "mobx-react";
-// plane imports
-import { TALK_TO_SALES_URL } from "@plane/constants";
 import type { EProductSubscriptionEnum, IPaymentProduct, TSubscriptionPrice } from "@plane/types";
 import { calculateYearlyDiscount, getSubscriptionName, getSubscriptionPriceDetails } from "@plane/utils";
 // components
-import { BasePaidPlanCard, TalkToSalesCard } from "@/components/license";
+import { BasePaidPlanCard } from "@/components/license";
 // local components
 import type { TCheckoutParams } from "./checkout-button";
 import { PlanCheckoutButton } from "./checkout-button";
@@ -51,24 +49,7 @@ export const PlanUpgradeCard = observer(function PlanUpgradeCard(props: PlanUpgr
   const yearlyDiscount = calculateYearlyDiscount(monthlyPriceDetails.price, yearlyPriceDetails.price);
   const prices = [monthlyPriceDetails, yearlyPriceDetails];
 
-  if (!product?.is_active) {
-    return (
-      <TalkToSalesCard
-        planVariant={planVariant}
-        href={TALK_TO_SALES_URL}
-        isLoading={isLoading}
-        features={features}
-        product={product}
-        prices={prices}
-        upgradeLoaderType={upgradeLoaderType}
-        verticalFeatureList={verticalFeatureList}
-        extraFeatures={extraFeatures}
-        isSelfHosted={isSelfHosted}
-        isTrialAllowed={isTrialAllowed}
-        renderTrialButton={renderTrialButton}
-      />
-    );
-  }
+  if (!product?.is_active) return null;
 
   const renderPriceContent = (price: TSubscriptionPrice) => (
     <>

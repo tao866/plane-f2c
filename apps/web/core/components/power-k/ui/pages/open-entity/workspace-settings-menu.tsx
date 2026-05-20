@@ -30,6 +30,7 @@ export const PowerKOpenWorkspaceSettingsMenu = observer(function PowerKOpenWorks
   const settingsList = Object.values(WORKSPACE_SETTINGS).filter(
     (setting) =>
       context.params.workspaceSlug &&
+      setting.key !== "billing-and-plans" &&
       allowPermissions(setting.access, EUserPermissionsLevel.WORKSPACE, context.params.workspaceSlug?.toString())
   );
   const settingsListWithIcons = settingsList.map((setting) => ({

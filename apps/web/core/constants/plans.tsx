@@ -1233,15 +1233,7 @@ export const PLANS_COMPARISON_LIST: TPlansComparisonDetails[] = [
       },
       {
         title: "SLA",
-        description: (
-          <>
-            Get business-friendly SLAs with higher plans. SLAs are by priority of work item and tiers{" "}
-            <a href="https://plane.so/talk-to-sales" target="_blank" rel="noopener noreferrer" className="underline">
-              can be requested
-            </a>
-            .
-          </>
-        ),
+        description: "Get business-friendly SLAs with higher plans.",
         cloud: {
           free: false,
           one: false,
@@ -1270,7 +1262,7 @@ export const PLANE_PLANS: PlanePlans = {
       yearlyPrice: 799,
       monthlyPriceSecondaryDescription: "per workspace",
       yearlyPriceSecondaryDescription: "per workspace",
-      buttonCTA: "Upgrade",
+      buttonCTA: "",
       isActive: false,
     },
     pro: {
@@ -1280,7 +1272,7 @@ export const PLANE_PLANS: PlanePlans = {
       yearlyPrice: 6,
       monthlyPriceSecondaryDescription: "billed monthly",
       yearlyPriceSecondaryDescription: "billed yearly",
-      buttonCTA: "Upgrade",
+      buttonCTA: "",
       isActive: true,
     },
     business: {
@@ -1288,7 +1280,7 @@ export const PLANE_PLANS: PlanePlans = {
       name: "Business",
       monthlyPriceSecondaryDescription: "billed monthly",
       yearlyPriceSecondaryDescription: "billed yearly",
-      buttonCTA: "Talk to Sales",
+      buttonCTA: "",
       isActive: false,
     },
     enterprise: {
@@ -1296,7 +1288,7 @@ export const PLANE_PLANS: PlanePlans = {
       name: "Enterprise",
       monthlyPriceSecondaryDescription: "billed monthly",
       yearlyPriceSecondaryDescription: "billed yearly",
-      buttonCTA: "Talk to Sales",
+      buttonCTA: "",
       isActive: false,
     },
   },
